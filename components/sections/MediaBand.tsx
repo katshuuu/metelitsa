@@ -18,12 +18,12 @@ export function MediaBand({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
       <Container>
         <SectionLabel>Медиа</SectionLabel>
         <Title className="mt-4 max-w-[10ch] font-display text-[32px] leading-[1.05] md:text-[56px]">Слушать и смотреть</Title>
-        <div className="mt-10 grid grid-cols-2 gap-4 2xl:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-2.5 md:gap-4 2xl:grid-cols-4">
           {photos.map((photo, photoIndex) => (
             <button
               key={photo.src}
               type="button"
-              className="group relative aspect-[4/3] overflow-hidden text-left"
+              className="group relative aspect-square overflow-hidden border border-slate/25 text-left md:aspect-[4/3]"
               onClick={() => setIndex(photoIndex)}
             >
               <Image
@@ -37,9 +37,20 @@ export function MediaBand({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
             </button>
           ))}
         </div>
-        <Link href="/media/photo" className="link-arrow mt-8 inline-flex min-h-11 items-center text-[15px]">
-          Фотогалерея <span aria-hidden>→</span>
-        </Link>
+        <div className="mt-10 grid gap-4 border-t border-slate/35 pt-4 sm:grid-cols-3">
+          {[
+            { n: "01", label: "Видео", href: "/media/video" },
+            { n: "02", label: "Фотогалерея", href: "/media/photo" },
+            { n: "03", label: "Дискография", href: "/media/discography" },
+          ].map((item) => (
+            <Link key={item.href} href={item.href} className="group min-h-11">
+              <div className="text-[12px] tracking-[0.12em] text-slate">{item.n}</div>
+              <div className="mt-1 font-display text-[22px] leading-none group-hover:underline group-hover:underline-offset-4">
+                {item.label}
+              </div>
+            </Link>
+          ))}
+        </div>
       </Container>
       <Lightbox images={photos} index={index} onClose={() => setIndex(null)} onIndex={setIndex} />
     </section>
