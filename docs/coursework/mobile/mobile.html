@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=390"/>
+<title>Метелица — мобильный лендинг iPhone 14</title>
+<style>
+  @font-face {
+    font-family: "Playfair";
+    src: local("Times New Roman"), local("Liberation Serif"), local("DejaVu Serif");
+    font-weight: 400 700;
+  }
+  :root {
+    --navy: #030A3C;
+    --white: #FFFFFF;
+    --mist: #EEF1F6;
+    --slate: #56637F;
+    --stroke: 1px;
+    --m: 16px;
+    --g: 10px;
+    --col: 36px;
+    --content: 358px; /* 8*36 + 7*10 */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 390px;
+    margin: 0 auto;
+    background: #cfcfcf;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--navy);
+    -webkit-font-smoothing: antialiased;
+  }
+  .phone {
+    width: 390px;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .pad { padding-left: var(--m); padding-right: var(--m); }
+  .stroke { border: var(--stroke) solid rgba(86,99,127,0.55); }
+  .stroke-light { border: var(--stroke) solid rgba(255,255,255,0.45); }
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 16px;
+    font-size: 14px; letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .btn-solid-light { background: var(--white); color: var(--navy); }
+  .btn-solid-dark { background: var(--navy); color: var(--white); }
+  .btn-outline-light { border: var(--stroke) solid rgba(255,255,255,0.85); color: var(--white); background: transparent; }
+  .btn-outline-dark { border: var(--stroke) solid var(--navy); color: var(--navy); background: transparent; }
+  .link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; color: inherit; text-decoration: none;
+    border-bottom: var(--stroke) solid currentColor; padding-bottom: 1px;
+  }
+  .kicker {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate);
+  }
+  .kicker-light { color: rgba(255,255,255,0.7); }
+  h1.brand {
+    font-family: "Playfair", "Times New Roman", serif;
+    font-weight: 400; font-size: 64px; line-height: 0.9;
+    color: var(--white); text-align: center;
+  }
+  h2 {
+    font-family: "Playfair", "Times New Roman", serif;
+    font-weight: 400; font-size: 34px; line-height: 1.08;
+  }
+  p { font-size: 15px; line-height: 1.45; }
+
+  /* Header */
+  .header {
+    height: 69px; background: var(--navy); color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: var(--stroke) solid rgba(255,255,255,0.2);
+  }
+  .logo {
+    font-family: "Playfair", serif; font-size: 22px; letter-spacing: 0.02em;
+  }
+  .burger {
+    width: 44px; height: 44px; display: flex; flex-direction: column;
+    justify-content: center; gap: 6px; background: none; border: 0;
+  }
+  .burger span { display: block; height: 1px; width: 22px; background: var(--white); margin-left: auto; }
+
+  /* Hero */
+  .hero { background: var(--navy); color: var(--white); padding-bottom: 36px; position: relative; overflow: hidden; }
+  .hero-title { padding-top: 28px; margin-bottom: -18px; position: relative; z-index: 3; }
+  .poster-wrap { position: relative; margin: 0 auto; width: 358px; }
+  .frame-box {
+    position: relative; width: 100%; aspect-ratio: 949/658;
+  }
+  .frame-photo {
+    position: absolute; left: 8.75%; top: 11.55%; width: 81.14%; height: 77.05%;
+    overflow: hidden;
+  }
+  .frame-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+  .frame-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 2; }
+  .soloist {
+    position: absolute; z-index: 3; left: 18%; top: 34%;
+    width: 68%; height: auto; pointer-events: none;
+  }
+  .orn {
+    position: absolute; opacity: 0.35; mix-blend-mode: screen; pointer-events: none;
+    width: 160px;
+  }
+  .orn.l { left: -40px; top: 120px; }
+  .orn.r { right: -40px; top: 160px; transform: scaleX(-1); }
+  .hero-copy { margin-top: 28px; }
+  .hero-copy p.lead { margin-top: 12px; color: rgba(255,255,255,0.9); }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .announce {
+    margin-top: 22px; background: var(--white); color: var(--navy);
+    padding: 20px 18px 18px; border: var(--stroke) solid rgba(255,255,255,0.0);
+  }
+  .announce .day {
+    font-family: "Playfair", serif; font-size: 64px; line-height: 0.9;
+  }
+  .announce .month { font-size: 14px; color: var(--slate); margin-top: 4px; }
+  .announce .title { font-family: "Playfair", serif; font-size: 24px; margin-top: 12px; }
+  .announce .btn { margin-top: 16px; width: 100%; }
+  .facts {
+    margin-top: 28px; display: grid; gap: 16px;
+  }
+  .fact { border-top: var(--stroke) solid rgba(255,255,255,0.35); padding-top: 12px; }
+  .fact b { display: block; font-family: "Playfair", serif; font-size: 22px; font-weight: 400; margin-bottom: 6px; }
+  .fact span { font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.4; }
+
+  /* Concerts */
+  .section { padding: 40px 0; }
+  .section.mist { background: var(--mist); }
+  .section.white { background: var(--white); }
+  .section.navy { background: var(--navy); color: var(--white); }
+  .sec-head { margin-bottom: 22px; }
+  .sec-head .more { margin-top: 10px; display: inline-block; color: var(--slate); }
+  .row {
+    display: grid; grid-template-columns: 72px 1fr auto;
+    gap: 10px; align-items: center;
+    padding: 16px 0;
+    border-top: var(--stroke) solid rgba(86,99,127,0.35);
+    min-height: 72px;
+  }
+  .row:last-of-type { border-bottom: var(--stroke) solid rgba(86,99,127,0.35); }
+  .row .d {
+    font-family: "Playfair", serif; font-size: 28px; line-height: 1;
+  }
+  .row .meta { font-size: 12px; color: var(--slate); margin-top: 4px; }
+  .row .name { font-size: 15px; line-height: 1.3; }
+  .row .mini {
+    min-width: 72px; min-height: 44px; padding: 0 10px;
+    border: var(--stroke) solid var(--navy); font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cards { display: grid; gap: 12px; margin-top: 24px; }
+  .card {
+    background: var(--white); border-top: var(--stroke) solid var(--navy);
+    padding: 18px 16px 16px;
+  }
+  .card.mist-card { background: var(--mist); }
+  .card h3 { font-family: "Playfair", serif; font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--slate); margin-bottom: 14px; }
+
+  /* Quote */
+  .quote-photo { width: 100%; height: 280px; object-fit: cover; display: block; margin-bottom: 22px; }
+  .quote h2 { margin: 10px 0 14px; }
+  .quote .pull {
+    font-family: "Playfair", serif; font-size: 20px; line-height: 1.35;
+    margin: 16px 0; padding-left: 14px;
+    border-left: var(--stroke) solid rgba(255,255,255,0.55);
+  }
+  .quote .sign { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 10px; }
+
+  /* Form */
+  .form-card {
+    margin-top: 22px; background: var(--white); color: var(--navy);
+    padding: 20px 16px; border: var(--stroke) solid rgba(86,99,127,0.35);
+  }
+  .field {
+    border-bottom: var(--stroke) solid rgba(86,99,127,0.45);
+    padding: 14px 0 10px; margin-bottom: 6px; min-height: 44px;
+    font-size: 14px; color: var(--slate);
+  }
+  .field.area { min-height: 88px; }
+  .contacts-line { margin-top: 14px; font-size: 14px; color: var(--slate); }
+  .socials { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+
+  /* Media */
+  .gallery {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px;
+  }
+  .gallery img {
+    width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+    border: var(--stroke) solid rgba(86,99,127,0.25);
+  }
+  .media-links {
+    display: grid; gap: 14px; margin-top: 22px;
+  }
+  .media-links .item {
+    border-top: var(--stroke) solid rgba(86,99,127,0.35);
+    padding-top: 12px;
+  }
+  .media-links .num { font-size: 12px; color: var(--slate); letter-spacing: 0.12em; }
+  .media-links .t { font-family: "Playfair", serif; font-size: 22px; margin-top: 4px; }
+
+  /* Footer */
+  .footer { padding: 36px 0 28px; }
+  .footer .logo { font-size: 26px; margin-bottom: 14px; display: block; }
+  .footer p, .footer a { color: rgba(255,255,255,0.78); font-size: 14px; line-height: 1.5; text-decoration: none; }
+  .footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 22px 0; }
+  .footer-bottom {
+    border-top: var(--stroke) solid rgba(255,255,255,0.25);
+    padding-top: 14px; margin-top: 8px;
+    font-size: 12px; color: rgba(255,255,255,0.55);
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <header class="header pad">
+    <div class="logo">Метелица</div>
+    <button class="burger" aria-label="Меню" type="button">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <section class="hero pad">
+    <img class="orn l" src="img/ornament.png" alt=""/>
+    <img class="orn r" src="img/ornament.png" alt=""/>
+    <div class="hero-title"><h1 class="brand">Метелица</h1></div>
+    <div class="poster-wrap">
+      <div class="frame-box">
+        <div class="frame-photo"><img src="img/gallery-hall.webp" alt="Оркестр на сцене"/></div>
+        <img class="frame-overlay" src="img/frame.png" alt=""/>
+        <img class="soloist" src="img/soloist.png" alt="Солистка"/>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <p class="kicker kicker-light">Государственный оркестр русских народных инструментов</p>
+      <p class="lead">Каждый музыкант оркестра — лауреат международных и всероссийских конкурсов. В программах русская и зарубежная классика, народная музыка и сочинения современных авторов.</p>
+      <div class="hero-actions">
+        <a class="btn btn-outline-light" href="#">Об оркестре</a>
+        <a class="btn btn-outline-light" href="#">Слушать</a>
+      </div>
+    </div>
+
+    <div class="announce">
+      <div class="kicker">Анонс</div>
+      <div class="day">11</div>
+      <div class="month">сентября</div>
+      <div class="title">В ритме танго</div>
+      <a class="btn btn-solid-dark" href="#">Купить билеты</a>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>Об оркестре</b><span>С 1989 года на сцене Ленинградской области и за её пределами</span></div>
+      <div class="fact"><b>Афиша и билеты</b><span>Ближайшие концерты и покупка билетов онлайн</span></div>
+      <div class="fact"><b>История и награды</b><span>Лауреаты конкурсов, гастроли и юбилейные программы</span></div>
+    </div>
+  </section>
+
+  <section class="section white pad">
+    <div class="sec-head">
+      <h2>Ближайшие концерты</h2>
+      <a class="more link" href="#">Посмотреть все концерты</a>
+    </div>
+    <div class="row">
+      <div>
+        <div class="d">11</div>
+        <div class="meta">сентября</div>
+      </div>
+      <div class="name">В ритме танго</div>
+      <div class="mini">Купить</div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="d">15</div>
+        <div class="meta">июля</div>
+      </div>
+      <div class="name">Гала-концерт к юбилею оркестра</div>
+      <div class="mini">Билеты</div>
+    </div>
+    <div style="margin-top:16px"><a class="link" href="#">Архив концертов →</a></div>
+
+    <div class="cards">
+      <div class="card mist-card">
+        <h3>Оркестр на гастролях</h3>
+        <p>Новые города и площадки сезона — коротко о выступлениях коллектива.</p>
+        <a class="link" href="#">Подробнее →</a>
+      </div>
+      <div class="card mist-card">
+        <h3>Школьный абонемент</h3>
+        <p>«Волшебный мир народной музыки» для образовательных учреждений.</p>
+        <a class="link" href="#">Подробнее →</a>
+      </div>
+      <div class="card mist-card">
+        <h3>Пушкинская карта</h3>
+        <p>Оплата билетов для молодёжи 14–22 лет на концерты оркестра.</p>
+        <a class="link" href="#">Подробнее →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section navy pad quote">
+    <img class="quote-photo" src="img/conductor.webp" alt="Художественный руководитель"/>
+    <p class="kicker kicker-light">Цитата</p>
+    <h2>Нужно уметь объединять сердца</h2>
+    <p style="color:rgba(255,255,255,0.88)">Оркестр хранит традиции русской народной инструментальной культуры и открывает её новой аудитории — в концертных залах, школах и на фестивалях.</p>
+    <div class="pull">«Музыка должна собирать людей вместе — это и есть наша работа».</div>
+    <div class="sign">Игорь Тонин<br>художественный руководитель</div>
+  </section>
+
+  <section class="section mist pad">
+    <h2>Пригласите оркестр на своё мероприятие</h2>
+    <p style="margin-top:12px;color:var(--slate)">Концертные программы, абонементы для школ и корпоративные выступления. Оставьте заявку — администрация свяжется с вами.</p>
+    <div class="contacts-line">+7 (812) 539-63-58<br>metelitsa.spb@ya.ru</div>
+    <div class="socials">
+      <a class="link" href="#">ВКонтакте</a>
+      <a class="link" href="#">Telegram</a>
+      <a class="link" href="#">YouTube</a>
+    </div>
+    <div class="form-card">
+      <div class="kicker" style="margin-bottom:8px">Заявка</div>
+      <div class="field">Имя</div>
+      <div class="field">E-mail или телефон</div>
+      <div class="field area">Сообщение</div>
+      <a class="btn btn-solid-dark" style="margin-top:16px;width:100%" href="#">Отправить заявку</a>
+    </div>
+  </section>
+
+  <section class="section white pad">
+    <h2>Слушать и смотреть</h2>
+    <div class="gallery">
+      <img src="img/gallery-balalaika.webp" alt=""/>
+      <img src="img/musician.webp" alt=""/>
+      <img src="img/instrument.webp" alt=""/>
+      <img src="img/orchestra.webp" alt=""/>
+    </div>
+    <div class="media-links">
+      <div class="item"><div class="num">01</div><div class="t">Видео</div></div>
+      <div class="item"><div class="num">02</div><div class="t">Фотогалерея</div></div>
+      <div class="item"><div class="num">03</div><div class="t">Дискография</div></div>
+    </div>
+  </section>
+
+  <footer class="section navy footer pad">
+    <span class="logo">Метелица</span>
+    <p>пл. Стачек, 4, Санкт-Петербург<br>+7 (812) 539-63-58</p>
+    <div class="footer-cols">
+      <a href="#">Главная</a><a href="#">Контакты</a>
+      <a href="#">Об оркестре</a><a href="#">Билеты</a>
+      <a href="#">Афиша</a><a href="#">Вакансии</a>
+      <a href="#">Медиа</a><a href="#">Партнёры</a>
+    </div>
+    <div class="footer-bottom">© 2009–2026 Государственный оркестр «Метелица»</div>
+  </footer>
+
+</div>
+</body>
+</html>
